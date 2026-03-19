@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#0f0f1a">
+  <title>O teu nome | Link</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f1a;
+      --card: #1a1a2e;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px 48px;
+      min-height: 100%;
+    }
+
+    /* ── Profile ── */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      border: 3px solid rgba(124,58,237,0.4);
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    /* ── Social proof ── */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .social-proof::before { content: "✓"; }
+
+    /* ── CTA Buttons ── */
+    .links {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: none;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .btn:active { transform: scale(0.97); opacity: 0.9; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #9333ea);
+      color: white;
+      box-shadow: 0 4px 24px rgba(124,58,237,0.4);
+    }
+
+    .btn-primary .price {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary .price {
+      display: block;
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-free {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      padding: 14px 20px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 100%;
+      max-width: 400px;
+      height: 1px;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 40px;
+      font-size: 11px;
+      color: rgba(148,163,184,0.4);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Profile -->
+  <div class="profile">
+    <div class="avatar">
+      <!-- Replace src with your actual photo -->
+      <!-- <img src="photo.jpg" alt="foto de perfil"> -->
+      🌿
+    </div>
+    <h1 class="name">O Teu Nome</h1>
+    <p class="tagline">Nutrição simples para quem não tem tempo — sem dietas impossíveis.</p>
+  </div>
+
+  <!-- Social proof -->
+  <div class="social-proof">
+    Mais de 500 pessoas já descarregaram
+  </div>
+
+  <!-- CTA Links -->
+  <div class="links">
+
+    <!-- Primary: low-ticket product -->
+    <a href="/produto" class="btn btn-primary">
+      🔥 7 Refeições Rápidas e Saudáveis
+      <span class="price">€9 — descarrega já</span>
+    </a>
+
+    <!-- Secondary: mid-ticket product -->
+    <a href="/programa" class="btn btn-secondary">
+      📚 Plano de 30 Dias — Alimentação Real
+      <span class="price">€39 — programa completo</span>
+    </a>
+
+    <div class="divider"></div>
+
+    <!-- Free lead magnet -->
+    <a href="https://mailerlite.com/subscribe/XXXXX" class="btn btn-free">
+      🎁 Recurso Gratuito — Lista de compras semanal
+    </a>
+
+  </div>
+
+  <div class="footer">
+    © 2025 · O Teu Nome · Portugal
+  </div>
+
+</body>
+</html>

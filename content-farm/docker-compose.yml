@@ -1,0 +1,72 @@
+version: "3.9"
+
+networks:
+  farm:
+    driver: bridge
+
+volumes:
+  n8n_data:
+  ollama_models:
+
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - TZ=Europe/Lisbon
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=changeme123
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=Europe/Lisbon
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - /opt/content-farm/output:/opt/content-farm/output
+      - /opt/content-farm/topics:/opt/content-farm/topics
+      - /opt/content-farm/logs:/opt/content-farm/logs
+      - /opt/content-farm/scripts:/opt/content-farm/scripts
+    networks:
+      - farm
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    networks:
+      - farm
+    # Uncomment below if you have an NVIDIA GPU:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_funnel
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /opt/content-farm/funnel:/usr/share/nginx/html:ro
+      - /opt/content-farm/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /opt/content-farm/nginx/certs:/etc/letsencrypt:ro
+    networks:
+      - farm
+    depends_on:
+      - n8n

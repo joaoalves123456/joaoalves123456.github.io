@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#0f0f1a">
+  <!-- Replace with real product name + description for SEO -->
+  <title>{{PRODUCT_NAME}} — {{PRICE}} | O Teu Nome</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f1a;
+      --card: #1a1a2e;
+      --card2: #16213e;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* ── Back link ── */
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-block;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.3);
+      color: #a78bfa;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    /* ── Headline ── */
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .subheadline {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* ── What you get ── */
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .benefits {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .benefit:last-child { border-bottom: none; }
+
+    .benefit-icon {
+      width: 24px;
+      height: 24px;
+      background: rgba(16,185,129,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .benefit-text {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ── Price block ── */
+    .price-block {
+      background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(147,51,234,0.08));
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .price-old {
+      font-size: 16px;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .price-new {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #a78bfa, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .price-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* ── Buy button ── */
+    .btn-buy {
+      display: block;
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--accent), #9333ea);
+      color: white;
+      text-decoration: none;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 4px 30px rgba(124,58,237,0.5);
+      margin-bottom: 12px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-buy:active { transform: scale(0.98); opacity: 0.9; }
+
+    .guarantee {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .guarantee span { color: var(--success); }
+
+    /* ── FAQ ── */
+    .faq { margin-bottom: 40px; }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after { transform: rotate(45deg); }
+
+    .faq-answer {
+      padding: 12px 16px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--card2);
+      line-height: 1.6;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      font-size: 11px;
+      color: rgba(148,163,184,0.4);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    footer a { color: inherit; text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <a href="/" class="back">← voltar</a>
+
+  <div class="badge">Produto digital · Acesso imediato</div>
+
+  <h1>{{PRODUCT_NAME}}</h1>
+  <p class="subheadline">
+    {{PAIN_POINT}} — este guia dá-te o sistema exacto para {{TRANSFORMATION}}, mesmo que não tenhas tempo nem experiência.
+  </p>
+
+  <!-- What you get -->
+  <p class="section-title">O que recebes:</p>
+  <div class="benefits">
+    <div class="benefit">
+      <div class="benefit-icon">✓</div>
+      <div class="benefit-text">{{BENEFIT_1}}</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">✓</div>
+      <div class="benefit-text">{{BENEFIT_2}}</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">✓</div>
+      <div class="benefit-text">{{BENEFIT_3}}</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">✓</div>
+      <div class="benefit-text">{{BENEFIT_4}}</div>
+    </div>
+  </div>
+
+  <!-- Price -->
+  <div class="price-block">
+    <div class="price-old">~~€{{ORIGINAL_PRICE}}~~</div>
+    <div class="price-new">€{{PRICE}}</div>
+    <div class="price-note">Pagamento único · Sem subscrição · Teu para sempre</div>
+  </div>
+
+  <!-- Buy CTA -->
+  <a href="{{GUMROAD_URL}}" class="btn-buy">
+    Quero acesso agora →
+  </a>
+
+  <p class="guarantee">
+    <span>✓ Garantia de 7 dias.</span> Se não ficares satisfeito, devolves o dinheiro. Sem perguntas.
+  </p>
+
+  <!-- FAQ -->
+  <div class="faq">
+    <p class="section-title">Perguntas frequentes</p>
+
+    <details>
+      <summary>Em que formato recebo o produto?</summary>
+      <div class="faq-answer">
+        Recebes um ficheiro PDF de alta qualidade, optimizado para leitura no telemóvel e para impressão. O acesso é imediato após o pagamento — o link chega ao teu email em segundos.
+      </div>
+    </details>
+
+    <details>
+      <summary>E se não gostar? Tenho garantia?</summary>
+      <div class="faq-answer">
+        Sim. Tens 7 dias para pedir reembolso total, sem perguntas e sem burocracia. Basta enviar um email para {{SUPPORT_EMAIL}} e o dinheiro regressa à tua conta.
+      </div>
+    </details>
+
+    <details>
+      <summary>Quanto tempo tenho acesso?</summary>
+      <div class="faq-answer">
+        Para sempre. É uma compra única — não há subscrição. Podes descarregar o ficheiro e guardá-lo no teu dispositivo, Google Drive, ou onde quiseres.
+      </div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    © 2025 {{BRAND_NAME}} · Portugal<br>
+    <a href="/politica-privacidade">Política de Privacidade</a> ·
+    <a href="/termos">Termos e Condições</a><br>
+    Este produto é digital. Não há envio físico. Resultados podem variar.
+  </div>
+</footer>
+
+</body>
+</html>
