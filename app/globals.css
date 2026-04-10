@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-zinc-950 text-zinc-100;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-zinc-950;
+  }
+
+  ::selection {
+    @apply bg-blue-700/60 text-white;
+  }
+
+  /* Thin, subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-500;
+  }
+}
+
+@layer utilities {
+  .prose-stream h2 {
+    @apply text-sm font-semibold text-zinc-100 mt-5 mb-2 pt-4 border-t border-zinc-800;
+  }
+  .prose-stream p {
+    @apply text-sm text-zinc-300 leading-relaxed mb-2;
+  }
+  .prose-stream li {
+    @apply text-sm text-zinc-300;
+  }
+}
